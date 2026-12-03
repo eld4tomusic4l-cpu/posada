@@ -3,35 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Álbum de fotos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#920c1b">
+<title>Navidad en la Aldea Godín · Álbum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#faf7f2; --ink:#3b3330; --gold:#b08d57; }
+  :root { --red:#9b0f1e; --red2:#6e0813; --cream:#f7e9cf; --gold:#e8c27a; --green:#2f6b3a; --wood:#8a5632; --ink:#4a1a14; }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:var(--bg); color:var(--ink); font-family:'Cormorant Garamond', Georgia, serif; text-align:center; }
-  main { width:100%; max-width:420px; padding:32px 24px; }
-  .names { font-style:italic; font-size:2.4rem; color:var(--gold); margin:0 0 4px; }
-  h1 { font-weight:400; font-size:1.5rem; margin:0 0 8px; letter-spacing:.04em; }
-  p.sub { margin:0 0 28px; font-size:1.15rem; opacity:.8; }
-  button.big { display:block; width:100%; padding:16px; margin:12px 0; font:inherit; font-size:1.3rem; font-weight:600;
-         border-radius:999px; border:1.5px solid var(--gold); cursor:pointer; }
-  .primary { background:var(--gold); color:#fff; }
-  .secondary { background:transparent; color:var(--gold); }
-  button:disabled { opacity:.5; cursor:default; }
-  #status { margin-top:22px; min-height:3em; font-size:1.15rem; }
-  .bar { height:6px; background:#e8dfd0; border-radius:3px; overflow:hidden; margin-top:10px; display:none; }
+  html { background:var(--red2); }
+  body { margin:0; min-height:100vh; display:flow-root; color:var(--cream); font-family:'Nunito', system-ui, sans-serif;
+         background:
+           radial-gradient(circle, rgba(255,255,255,.32) 1.5px, transparent 2.2px) 0 0/96px 96px,
+           radial-gradient(circle, rgba(255,255,255,.2) 1px, transparent 1.8px) 44px 58px/72px 72px,
+           radial-gradient(ellipse at 50% 0%, #b8192b 0%, #920c1b 55%, var(--red2) 100%);
+         background-attachment: fixed; }
+  .script { font-family:'Kaushan Script', cursive; font-weight:400; }
+  svg.logo { display:block; margin:0 auto; color:var(--cream); }
+  .btn, button.btn { font:inherit; font-size:1.05rem; font-weight:800; color:var(--cream); background:transparent; border:2px solid var(--gold);
+         border-radius:999px; padding:9px 20px; cursor:pointer; text-decoration:none; margin:0 4px; display:inline-block; }
+  .btn.solid { background:var(--green); border-color:#cfe3c4; color:#fff; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  /* letrero de madera */
+  .sign { position:relative; background:
+            repeating-linear-gradient(to bottom, transparent 0 44px, rgba(110,62,26,.35) 44px 46px),
+            linear-gradient(#f3d39c, #e2b06c);
+          border:4px solid #b27a43; border-radius:20px; padding:22px 14px 26px; box-shadow:0 8px 22px rgba(0,0,0,.35); text-align:center; }
+  .sign::before { content:""; position:absolute; left:10px; right:10px; top:-4px; height:12px; border-radius:8px; background:#fff; opacity:.95; }
+  .sign::after { content:""; position:absolute; left:18px; right:18px; top:12px; height:10px;
+          background:radial-gradient(circle, #ffe08a 0 3px, rgba(255,224,138,.0) 4px) 0 0/26px 10px repeat-x; }
+  .sign .l1 { font-family:'Kaushan Script', cursive; color:var(--green); font-size:1.7rem; line-height:1.1; }
+  .sign .l2 { font-family:'Kaushan Script', cursive; color:#a3121f; font-size:2.9rem; line-height:1.05; text-shadow:0 2px 0 rgba(255,255,255,.5); }
+  .ribbon { margin:6px -26px -34px; background:#a3121f; color:var(--cream); font-weight:800; font-size:1.15rem; padding:9px 12px;
+            clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%); letter-spacing:.02em; }
+  .ribbon b { color:var(--gold); }
+  main { width:100%; max-width:440px; margin:0 auto; padding:22px 20px 26px; text-align:center; }
+  svg.logo { width:190px; height:auto; aspect-ratio:440/248; }
+  .invita { margin:14px 0 0; font-size:1.05rem; font-weight:700; }
+  .posada { margin:0 0 14px; font-size:2.5rem; line-height:1.1; color:var(--cream); text-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .lead { margin:44px 0 16px; font-size:1.2rem; font-weight:800; }
+  button.big { display:block; width:100%; padding:15px; margin:11px 0; font:inherit; font-size:1.25rem; font-weight:800;
+         border-radius:999px; border:2px solid var(--gold); cursor:pointer; }
+  .primary { background:var(--green); border-color:#cfe3c4; color:#fff; box-shadow:0 5px 14px rgba(0,0,0,.3); }
+  .secondary { background:transparent; color:var(--cream); }
+  button:disabled { opacity:.55; cursor:default; }
+  #status { margin-top:16px; min-height:3em; font-size:1.1rem; font-weight:700; }
+  .bar { height:7px; background:rgba(255,255,255,.22); border-radius:4px; overflow:hidden; margin-top:10px; display:none; }
   .bar > div { height:100%; width:0; background:var(--gold); transition:width .2s; }
-  .ok { color:#5c7a4a; } .err { color:#a2402f; }
+  .ok { color:#d6f5c8; } .err { color:#ffd0c8; background:rgba(0,0,0,.25); border-radius:10px; padding:8px; }
   input[type=file] { display:none; }
+  svg.gnomes { display:block; width:100%; height:auto; margin:26px 0 0; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  .foot { margin:14px 6px 0; font-size:.98rem; font-weight:700; opacity:.92; line-height:1.35; }
+  .foot b { color:var(--gold); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 440 248"><g fill="currentColor"><path d="M158,9c37.7,0,75.3,0,113,0c0,6.3,0,12.7,0,19c-1.7,1.7-4,1.1-6.3,1.1c-.3,0-.3,0-2.2,0c-.4,0-.4,0-2.4,0c-2.7,0-5.3,0-7.9,0c-1.8,0-3.6,0-5.5,0c-4.7,0-9.5,0-14.3,0c-4.9,0-9.8,0-14.7-.1c-9.5,0-19.1,0-28.7,0c0,5.3,0,10.7,0,16c27,0,54,0,81,0c0,15,0,15-3.2,19.1c-1.4,1-2.8,2-4.3,2.9c-1.5,1.1-2.9,2.1-4.4,3.2c-.7,.5-1.4,.9-2.2,1.4c-2.4,1.8-4.7,3.7-6.9,5.7c-.6,.5-1.2,1.1-1.8,1.6c-.4,.4-.8,.7-1.2,1.1c1.1,.4,2.2,.8,3.4,1.2c10.1,3.8,18.9,8,24,18c2.5,6.4,2.8,13,.7,19.5C269.4,129.1,262.5,134,252,138c-16.4,5.7-35.8,4.1-51.6-2.7c-7.5-4-15.7-9.4-19.4-17.3c1-3,1-3,2.6-4.1c5.6-2.6,10.5-3.4,16.6-3.7c2.8-.2,2.8-.2,5.3-.8c3.1-.5,4.7,.4,7.5,1.6c3.1,.4,6.2,.5,9.3,.7c2.7,.3,2.7,.3,5.7,2.3c2.5,.4,2.5,.4,5.2,.6c.4,.1,.4,.1,2.7,.3c.4,0,.4,0,2.1,.1c1.8-3.1,3-5.2,2.9-8.8c-.8-2.8-1.7-5.1-3-7.6c-2.4-5.4-2.3-9.5-1.1-15.3c.2-3.3,.2-3.3-1.7-5.7c-.7-.6-1.4-1.1-2.1-1.6c.3-.7,.7-1.3,1-2c.7,.3,1.3,.7,2,1c.3-2.3,.7-4.6,1-7c-.6,0-1.2-.1-1.9-.1c-2.4-.1-4.7-.4-7.1-.9c-.5-.7-1-1.4-1.5-2.1C225,63,225,63,222.9,62.7c-4.2-.1-6.3-.1-9.9,2.3c-2.7,.1-2.7,.1-5,0c-.2-.6-.5-1.2-.7-1.9c-1.6-2.6-2.5-3-5.3-4.1c-2.1-.4-4.2-.8-6.2-1.1c-1.1-.2-2.2-.4-3.3-.5c-.8-.2-1.7-.3-2.5-.4c.5,4.8,1.3,8,4,12c.3,.7,.7,1.3,1,2c-1-.2-1-.2-6-1c0,10.3,0,20.7,0,31c-4,0-8,0-11.9,.1c-.7,0-.7,0-3.8,0c-1,0-2,0-3,0c-.5,0-.5,0-3,0c-2.3-.1-2.3-.1-3.3-1.1c-.1-2.4-.1-4.8-.1-7.2c0-.4,0-.4,0-2.3c0-1.6,0-3.2,0-4.9c0-3.5-.1-7-.1-10.5c0-6.5-.1-13-.1-19.5c.1-4.5,0-9.1,0-13.6c0-1.7,0-3.4,0-5.1c0-2.5,0-4.9-.1-7.3c.1-.7,.1-1.4,.1-2.1c-.2-6.8-3.1-12.3-5.7-18.5Z"/><path d="M109,136.8c4.7,2.7,4.7,2.7,6,5.2c.6,6.2,.6,6.2-1.7,9.3c-3.9,2.8-6.6,3.9-11.4,3.5c-2.9-.5-5.4-1.1-7.9-2.8c-2.5-3.8-2.5-5.6-2-10c4.4-5.5,10-8.1,17-5.2ZM96,143c.3,2.9,.3,2.9,1,6c3.7,2.5,5.6,2.5,10,2c2.5-1.7,2.5-1.7,4-4c-.1-2.6-.1-2.6-1-5c-4.9-3.3-9.7-3.2-14,1Z"/><path d="M135,137c1,.7,2,1.3,3,2c0,.7,0,1.3,0,2c-1,.3-2,.7-3,1c-.7-.3-1.3-.7-2-1c-1.5-.1-3.1-.1-4.6-.1c-.8,0-1.7,.1-2.5,.1c-.6,0-1.3,0-1.9,0c-.3,.7-.7,1.3-1,2c.9,0,1.8,.1,2.7,.1c1.2,.1,2.4,.1,3.6,.2c.6,0,.6,0,3.6,.2c3.1,.5,3.1,.5,5,1.9c1.1,1.6,1.1,1.6,1.2,4.1c-1.1,2.5-1.1,2.5-3.5,4.4c-5,1.5-9.5,1.2-14.6,.1c-1-.7-2-1.3-3-2c.3-1,.7-2,1-3c.6,.2,1.1,.3,1.7,.5c2.6,.6,4.9,.6,7.6,.6c.4,0,.4,0,2.7-.1c.6,0,1.3,0,2,0c.3-.7,.7-1.3,1-2c-.7,0-1.5-.1-2.2-.1c-9.7-.7-9.7-.7-13.8-3.9c.1-2.3,.1-2.3,1-5c5.3-3.3,10-3.6,16-2Z"/><path d="M73,137c1.7,0,3.3,0,5,0c0,4.7,0,9.3,0,14c4.3,0,8.7,0,13,0c0,1,0,2,0,3c-6,0-12,0-18,0c0-5.7,0-11.3,0-17Z"/><path d="M3,146c19.7,0,39.3,0,59,0c0,3.3,0,6.6,0,10c-13.3-.3-26.7-.7-40-1c0,3,0,5.9,0,9c11.3,0,22.7,0,34,0c0,3,0,5.9,0,9c-11.3,0-22.7,0-34,0c0,11.7,0,23.3,0,35c-5,0-10,0-15,0c0-1.6,0-3.1,0-4.7c-.1-5.8-.2-11.6-.3-17.4c0-2.6,0-5.1,0-7.6c-.1-3.6-.1-7.2-.2-10.8c0-.6,0-.6,0-3.4c0-1.1,0-2.1-.1-3.2c0-.9,0-1.9,0-2.8C6,155,6,155,3,146Z"/><path d="M424.8,166.3c.7,.5,1.4,1.1,2.2,1.7c-2.7,2.9-5.3,5.4-9,7c-2.4-.7-2.4-.7-5-2c-6.8-2.6-15.1-3.5-22.2-1.3c-1.6,.8-1.6,.8-3.8,2.3c0,1,0,2,0,3c5.7,1.5,11.1,2.2,17,2.4c9.4,.5,16.2,1.9,23,8.6c1.6,3.2,1.5,6.5,1,10c-3.5,6.1-8.4,8.1-15,10c-12.7,2.6-27.3,2.1-38.3-5.2c-1.3-.9-2.5-1.8-3.7-2.8c6.4-4.8,6.4-4.8,9-6c2.4,.7,2.4,.7,5,2c5.4,1.8,10,2.3,15.6,2.2c.4,0,.4,0,2.3,0c3.8,0,7.4-.3,11.1-1.2c0-1.6,0-3.3,0-5c-5-2-9.4-2.3-14.7-2.4c-8.8-.3-16.1-1.7-23.5-6.8c-2.6-4-2.8-7.2-1.8-11.8c3.3-5.7,7.8-7.9,14-10c12.3-3.1,26.1-1.7,36.8,5.3Z"/><path d="M62,161c19.3,0,38.7,0,58,0c0,3.3,0,6.6,0,10c-13.7,.3-27.3,.7-41,1c0,2.6,0,5.3,0,8c11.3,0,22.7,0,34,0c0,3,0,5.9,0,9c-5.7,.2-5.7,.2-34,1c0,2.6,0,5.3,0,8c.6,0,.6,0,3.7,0c4.4,0,8.9,0,13.3-.1c2,0,3.9,0,5.8,0c2.8,0,5.6,0,8.4,0c.4,0,.4,0,2.6,0c2.1,0,4.1,0,6.2,.1c1,1,1,1,1,10c-18.3,0-36.7,0-55,0c-.4-19.2-.4-19.2-.5-25.2c0-1.6,0-3.2-.1-4.8c0-.8,0-1.6,0-2.5c-.1-4.3-.6-7.5-2.4-11.5c0-1,0-2,0-3Z"/><path d="M125,161c6-.1,12-.1,17.9-.2c2.1,0,4.1,0,6.1,0c3-.1,5.9-.1,8.8-.1c.9,0,1.8,0,2.7,0c7.2,0,12.9,1,18.4,5.9c3.2,3.7,3.5,6.3,3.4,11.1c-.5,3.9-2.4,5.7-5.3,8.3c-3.7,2.2-6.7,3-11,3c4.7,5.6,9.8,10.9,15.1,16c1.9,2,1.9,2,1.9,3c-5.4,1.1-10.7,1.8-16,0c-4.2-3-7.6-6.8-11-10.8c-.6-.7-1.3-1.5-2-2.3c-.5-.7-1.1-1.4-1.7-2.1C150,191,150,191,141,189c0,6.3,0,12.7,0,19c-4.3,0-8.7,0-13,0c-1.6-3.2-1.2-6.7-1.3-10.3c0-.8,0-1.6,0-2.5c-.1-2.6-.1-5.2-.2-7.9c-.1-2.6-.1-5.2-.2-7.9c0-1.6,0-3.2-.1-4.9c-.1-4.6-.5-9-1.2-13.5Zm16,10c0,3,0,5.9,0,9c4.1,.1,8.2,.1,12.3,.1c.6,0,.6,0,3.5,.1c.6,0,.6,0,3.4,0c.6,0,.6,0,3.2,0c2.6-.2,2.6-.2,5.6-2.2c.4-2.5,.4-2.5,0-5c-3.4-2.3-4.7-2.2-8.8-2.2c-.5,0-.5,0-3.4,0c-1.1,0-2.3,.1-3.5,.1c-.6,0-.6,0-3.6,0c-2.9,0-5.8,.1-8.7,.1Z"/><path d="M189.2,160.9c1,0,2,0,3.1,0c1.1,0,2.2,0,3.4,0c.6,0,.6,0,3.6,0c.7,0,.7,0,3.8,0c3.3,0,6.6,0,9.9,0c3.4,0,6.8,0,10.1,.1c6.7,0,13.3,0,19.9,0c0,1.5,0,3,.1,4.4c0,.9,0,1.7,0,2.5c-.1,2.1-.1,2.1-1.1,3.1c-1.6,.1-3.1,.1-4.7,.1c-.8,0-1.7,0-2.6,0c-.5,0-.5,0-3.3,0c-3.4-.1-6.9-.1-10.4-.1c0,12.3,0,24.7,0,37c-4.3,0-8.7,0-13,0c0-12.3,0-24.7,0-37c-10.4,.1-10.4,.1-13.7,.1c-.5,0-.5,0-2.6,0c-.9,0-1.8,0-2.7,0c-2-.1-2-.1-3-1.1c-.1-1.8-.1-1.8-.1-4c0-.7,0-1.4,0-2.2c.2-2.7,.6-2.8,3.3-2.9Z"/><path d="M247,161c6.1-.1,12.2-.2,18.3-.2c2.1,0,4.1-.1,6.2-.1c3-.1,6-.1,9-.1c.5,0,.5,0,2.8-.1c6.2,0,11.3,1.2,16.7,4.5c3.3,3.7,5,7,5,12c-1.1,3.9-2.6,7-5.9,9.4c-3.3,1.7-6.5,2.8-10.1,3.6c4.5,5.3,9.3,10.3,14.3,15.2C305,207,305,207,305,208c-6.3,1.2-12.7,2.2-18.3-1.5c-5-4.3-9.9-9.1-13.7-14.5c0-.7,0-1.3,0-2c-3,0-5.9,0-9,0c-.3,6-.7,12-1,18c-4.3,0-8.7,0-13,0c-.9-4.4-1.1-7.9-1-12.4c0-1.4,0-2.9,0-4.3c0-2.3,.1-4.5,.1-6.8c0-2.2,0-4.4,.1-6.6c0-1.3,0-2.6,0-3.9c-.2-4.5-1.1-8.6-2.2-13Zm16,10c0,3,0,5.9,0,9c4.3,.1,8.5,.2,12.8,.3c1.2,.1,2.4,.1,3.7,.1c1.2,.1,2.3,.1,3.5,.1c1.1,0,2.2,0,3.3,.1c2.7-.6,2.7-.6,4.6-3.1c.3-.8,.7-1.7,1.1-2.5c-2.2-2.6-3.3-3.9-6.7-4.5c-1.1,.1-2.1,.1-3.2,.1c-1.1,0-2.2,0-3.3,0c-1.2,.1-2.4,.1-3.5,.2c-.6,0-.6,0-3.6,0c-2.9,.1-5.8,.1-8.7,.2Z"/><path d="M310,161c18.3,0,36.7,0,55,0c0,3,0,5.9,0,9c-1,1-1,1-4.7,1.1c-1.6,0-3.3,0-4.9,0c-.5,0-.5,0-2.6,0c-2.8,0-5.6,0-8.4,0c-1.8,0-3.7,0-5.6-.1c-4.6,0-9.2,0-13.8,0c0,3,0,5.9,0,9c11,0,22,0,33,0c0,3,0,5.9,0,9c-5.3,.2-5.3,.2-32,1c-.3,2.6-.7,5.3-1,8c.6,0,.6,0,3.6,0c4.3,0,8.7,0,13-.1c1.9,0,3.8,0,5.7,0c2.7,0,5.4,0,8.1,0c.8,0,1.7,0,2.5,0c2.1,0,4.1,0,6.1,.1c1,1,1,1,1,10c-17.7,0-35.3,0-53,0c-.4-19.6-.4-19.6-.6-25.7c0-1.6,0-3.2-.1-4.9c0-.8,0-1.6,0-2.5c-.1-.8-.1-1.6-.1-2.4c0-.7,0-1.4,0-2.1c-.3-3.2-.8-6.3-1.2-9.4Z"/></g><text x="220" y="240" text-anchor="middle" font-size="21" font-weight="800" letter-spacing="3.2" fill="currentColor" font-family="Nunito,sans-serif">SUPERIOR QUALITY MEAT</text></symbol></svg>
 <main>
-  <div class="names" id="names"></div>
-  <h1>Álbum de fotos</h1>
-  <p class="sub">Comparte tus fotos de nuestra posada</p>
+  <svg class="logo" role="img" aria-label="Los Fertres"><use href="#logo"/></svg>
+  <p class="invita">Te invita a celebrar nuestra</p>
+  <h2 class="posada script">Posada Navideña</h2>
+
+  <div class="sign">
+    <div class="l1">Navidad en la</div>
+    <div class="l2">Aldea Godín</div>
+    <div class="ribbon">★ Los Galardones 2026 ★</div>
+  </div>
+
+  <p class="lead">Comparte tus fotos de nuestra posada</p>
 
   <button class="big primary" id="btnCam">Tomar foto</button>
   <button class="big secondary" id="btnGal">Subir desde galería</button>
@@ -41,12 +78,15 @@
 
   <div class="bar" id="bar"><div id="barFill"></div></div>
   <div id="status"></div>
+
+  <svg class="gnomes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 190" role="img" aria-label="Gnomos navideños"><defs><g id="gb"><path d="M-42 34C-46 8 -22 12 2 12C26 12 48 8 44 34L40 110L-38 110Z" fill="#f8f2ea"/><path d="M-30 52C-12 62 16 62 34 52M-24 72C-8 80 14 80 28 72" stroke="#e5dac9" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="26" rx="48" ry="11" fill="#fff"/></g><g id="gn"><circle cx="2" cy="38" r="9" fill="#f4b08a"/></g><g id="gh"><ellipse cx="-30" cy="76" rx="13" ry="10" fill="#c8102e"/><ellipse cx="34" cy="76" rx="13" ry="10" fill="#c8102e"/></g></defs><g transform="translate(76,80)"><use href="#gb"/><path d="M-40 26C-38 -8 -22 -38 -36 -66C-22 -58 -16 -46 -10 -34C34 -12 42 8 44 26Z" fill="#c8102e"/><circle cx="-36" cy="-64" r="9" fill="#fff"/><use href="#gn"/><g fill="none" stroke="#2a1f1a" stroke-width="3"><circle cx="-14" cy="30" r="10"/><circle cx="18" cy="30" r="10"/><path d="M-4 30H8"/></g><path d="M-12 30q2 3 4 0M16 30q2 3 4 0" stroke="#2a1f1a" stroke-width="2" fill="none"/><g transform="translate(-60,34)"><path d="M0 0H30L27 34H3Z" fill="#7a4a2a"/><rect x="-2" y="-5" width="34" height="8" rx="3" fill="#4a2a17"/><text x="15" y="25" font-size="14" font-weight="800" fill="#f5e6c8" text-anchor="middle" font-family="sans-serif">F3</text></g></g><g transform="translate(176,80)"><use href="#gb"/><path d="M-40 26C-38 -8 -22 -38 -6 -66C8 -58 14 -46 20 -34C34 -12 42 8 44 26Z" fill="#c8102e"/><circle cx="6" cy="-64" r="9" fill="#fff"/><use href="#gn"/><g fill="#1d1a19"><rect x="-27" y="22" width="24" height="15" rx="6"/><rect x="8" y="22" width="24" height="15" rx="6"/><rect x="-4" y="26" width="13" height="3"/></g></g><g transform="translate(274,80)"><use href="#gb"/><path d="M-40 26C-38 -8 -22 -38 24 -66C38 -58 44 -46 50 -34C34 -12 42 8 44 26Z" fill="#c8102e"/><circle cx="36" cy="-64" r="9" fill="#fff"/><use href="#gn"/><g stroke="#8a5a2b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-34 6L-46 -14M-42 -6L-54 -8M-38 0L-44 -22"/><path d="M38 6L50 -14M46 -6L58 -8M42 0L48 -22"/></g><path d="M-44 14Q2 -4 48 14" stroke="#e0b25a" stroke-width="6" fill="none" stroke-linecap="round"/></g><g transform="translate(372,80)"><use href="#gb"/><path d="M-40 26C-38 -8 -22 -38 -6 -66C8 -58 14 -46 20 -34C34 -12 42 8 44 26Z" fill="#c8102e"/><circle cx="6" cy="-64" r="9" fill="#fff"/><use href="#gn"/><path d="M-24 30q8 -10 16 0M12 30q8 -10 16 0" stroke="#3b2a22" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="translate(468,80)"><use href="#gb"/><path d="M-40 26C-38 -8 -22 -38 24 -66C38 -58 44 -46 50 -34C34 -12 42 8 44 26Z" fill="#c8102e"/><circle cx="36" cy="-64" r="9" fill="#fff"/><use href="#gn"/><g transform="translate(14,38)"><rect width="38" height="30" rx="3" fill="#e2b552"/><rect x="16" width="6" height="30" fill="#c8102e"/><rect y="12" width="38" height="6" fill="#c8102e"/><path d="M19 0C8 -12 2 -2 19 0C36 -2 30 -12 19 0Z" fill="#c8102e"/></g></g><rect x="0" y="150" width="540" height="40" fill="#8a5632"/><rect x="0" y="150" width="540" height="6" fill="#a3703f"/><g stroke="#5e3a20" stroke-width="2" opacity=".7"><path d="M0 172H540M104 156V190M208 156V190M312 156V190M416 156V190"/></g><path d="M0 150Q60 140 120 150T250 148T380 150T540 148V154H0Z" fill="#fff" opacity=".95"/><g transform="translate(76,80)"><use href="#gh"/></g><g transform="translate(176,80)"><use href="#gh"/></g><g transform="translate(274,80)"><use href="#gh"/></g><g transform="translate(372,80)"><use href="#gh"/></g><g transform="translate(468,80)"><use href="#gh"/></g></svg>
+  <p class="foot">Donde el <b>trabajo</b> nos une, el <b>chisme</b> nos entretiene y la <b>Navidad</b> nos reúne.</p>
 </main>
 
 <script>
 /* ====== CONFIGURACIÓN (edita solo esto) ====== */
 const CONFIG = {
-  names: "Posada Navideña",                 // Se muestra arriba de la página
+  names: "Posada Navideña",                 // (ya no se usa: el título va fijo en la página)
   scriptUrl: "https://script.google.com/macros/s/AKfycbwzkmPdMk93oYB94Ai9P1FRybSsrxcGNTZVMhPUiiNTpEc3eRAcdZbpHuDDBDLe2Nqn/exec", // URL de la web app (termina en /exec)
   token: "posada-OladOqkgeWyO",               // Debe ser igual a TOKEN en Code.gs
   maxSide: 2200,                            // Lado máximo en píxeles (reduce peso)
@@ -54,7 +94,6 @@ const CONFIG = {
 };
 /* ============================================= */
 
-document.getElementById('names').textContent = CONFIG.names;
 const $ = id => document.getElementById(id);
 const statusEl = $('status'), bar = $('bar'), fill = $('barFill');
 const buttons = [$('btnCam'), $('btnGal')];
@@ -119,7 +158,7 @@ async function handle(input) {
     fill.style.width = ((done + failed) / files.length * 100) + '%';
   }
   buttons.forEach(b => b.disabled = false);
-  if (failed === 0) setStatus(done === 1 ? '¡Listo! Tu foto ya está en el álbum 💛' : `¡Listo! ${done} fotos subidas 💛`, 'ok');
+  if (failed === 0) setStatus(done === 1 ? '¡Listo! Tu foto ya está en el álbum 🎄' : `¡Listo! ${done} fotos subidas 🎄`, 'ok');
   else setStatus(`${done} subidas, ${failed} fallaron. Revisa tu conexión e inténtalo de nuevo.`, 'err');
 }
 </script>
